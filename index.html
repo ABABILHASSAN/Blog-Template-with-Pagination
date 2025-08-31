@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Template with Pagination</title>
+  <style>
+    /* Reset & Basic Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background: #f9f9f9; color: #333; line-height: 1.6; }
+
+    header { background: #0077ff; color: #fff; padding: 1rem 0; text-align: center; }
+    header h1 { font-size: 2rem; }
+
+    main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+
+    .blog-post { background: #fff; margin-bottom: 1.5rem; padding: 1rem 1.5rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .blog-post h2 { font-size: 1.5rem; margin-bottom: 0.5rem; color: #0077ff; }
+    .blog-post p { margin-bottom: 0.5rem; }
+
+    .pagination { display: flex; justify-content: center; gap: 0.5rem; margin-top: 2rem; flex-wrap: wrap; }
+    .pagination button { background: #fff; border: 1px solid #0077ff; color: #0077ff; padding: 0.5rem 0.8rem; border-radius: 5px; cursor: pointer; transition: all 0.3s; }
+    .pagination button.active, .pagination button:hover { background: #0077ff; color: #fff; }
+
+    /* Smooth scroll behavior */
+    html { scroll-behavior: smooth; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .blog-post h2 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Blog</h1>
+  </header>
+
+  <main>
+    <div id="blog-container"></div>
+    <div class="pagination" id="pagination"></div>
+  </main>
+
+  <script>
+    // Sample blog posts array
+    const blogPosts = [
+      { title: "Understanding JavaScript Closures", content: "Closures are a fundamental concept in JS..." },
+      { title: "CSS Grid vs Flexbox", content: "Both Grid and Flexbox are powerful layout tools..." },
+      { title: "Responsive Web Design Tips", content: "Ensure your website looks good on all devices..." },
+      { title: "Using LocalStorage in JS", content: "LocalStorage allows you to save data in the browser..." },
+      { title: "Async/Await in JavaScript", content: "Async/Await makes asynchronous code easier to read..." },
+      { title: "Dark Mode Implementation", content: "Dark mode is increasingly popular in web design..." },
+      { title: "SEO Best Practices", content: "SEO helps your site rank higher on search engines..." },
+      { title: "Building a Portfolio Website", content: "A portfolio website showcases your skills and work..." },
+      { title: "Introduction to APIs", content: "APIs allow communication between different software..." },
+      { title: "Top VS Code Extensions", content: "These extensions make coding faster and more efficient..." },
+      { title: "Web Accessibility Tips", content: "Make your site usable for everyone including people with disabilities..." },
+      { title: "Understanding Event Loop", content: "The JS event loop handles asynchronous operations..." }
+    ];
+
+    const postsPerPage = 4;
+    let currentPage = 1;
+
+    function displayPosts(page) {
+      const container = document.getElementById('blog-container');
+      container.innerHTML = '';
+      const start = (page - 1) * postsPerPage;
+      const end = start + postsPerPage;
+      const postsToDisplay = blogPosts.slice(start, end);
+
+      postsToDisplay.forEach(post => {
+        const postEl = document.createElement('div');
+        postEl.classList.add('blog-post');
+        postEl.innerHTML = `<h2>${post.title}</h2><p>${post.content}</p>`;
+        container.appendChild(postEl);
+      });
+    }
+
+    function setupPagination() {
+      const pagination = document.getElementById('pagination');
+      pagination.innerHTML = '';
+      const totalPages = Math.ceil(blogPosts.length / postsPerPage);
+
+      for(let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement('button');
+        btn.textContent = i;
+        if(i === currentPage) btn.classList.add('active');
+        btn.addEventListener('click', () => {
+          currentPage = i;
+          displayPosts(currentPage);
+          setupPagination();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        pagination.appendChild(btn);
+      }
+    }
+
+    // Initialize
+    displayPosts(currentPage);
+    setupPagination();
+  </script>
+</body>
+</html>
